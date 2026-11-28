@@ -14,6 +14,21 @@
 /* Posición del elemento (i, j) en una matriz guardada por filas. */
 #define IDX(i, j, n) ((i) * (n) + (j))
 
+/*Alineacion de las matrices, una linea de cache de 64B*/
+#define ALIGN 64
+
+/* ---------------- Reserva de memoria ---------------- */
+
+/*Reserva una matriz n x n alineada a una línea de caché*/
+static float *alloc_matrix(int n)
+{
+    void *p = NULL;
+    size_t bytes = sizeof(float) * (size_t)n * (size_t)n;
+    if (posix_memalign(&p, ALIGN, bytes) != 0) {
+        return NULL;
+    }
+    return p;
+}
 
 /* ---------------- Inicialización ---------------- */
 
@@ -91,10 +106,9 @@ int main(int argc, char **argv)
     }
 
     /* Reserva de memoria */
-    size_t bytes = sizeof(float) * (size_t)n * (size_t)n;
-    float *A = malloc(bytes);
-    float *B = malloc(bytes);
-    float *C = malloc(bytes);
+    float *A = alloc_matrix(n);
+    float *B = alloc_matrix(n);
+    float *C = alloc_matrix(n);
     if (!A || !B || !C) {
         fprintf(stderr, "Sin memoria\n");
         return EXIT_FAILURE;
