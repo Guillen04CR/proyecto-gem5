@@ -21,7 +21,7 @@ protocolos de coherencia sobre ARMv8 en gem5 (modo SE), para responder:
 | E3 | Vectorial: escalar vs. SVE, VL 128–1024 | _(nombre)_ | Pendiente |
 | E4 | Multiprocesador: 1, 2, 4, 8 núcleos | Juan Pablo Solano | Completado ([docs/E4.md](docs/E4.md)) |
 | E5 | Coherencia: MESI_Two_Level vs. MOESI_CMP_directory | _(nombre)_ | Pendiente |
-| E6 | Exploración bajo presupuesto (≥ 6 configuraciones) | Todos | Pendiente |
+| E6 | Exploración bajo presupuesto: 10 configuraciones con costo ≤ 32 | Andrés Guillén | Completado ([docs/E6.md](docs/E6.md)) |
 
 ## Estructura del repositorio
 
