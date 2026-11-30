@@ -19,7 +19,7 @@ protocolos de coherencia sobre ARMv8 en gem5 (modo SE), para responder:
 | E1 | Línea base: TimingSimple, Minor, O3 | Andrés Guillén | Completado ([docs/E1.md](docs/E1.md)) |
 | E2 | Superescalar: ancho 1/2/4/8 × ROB 32/64/192 | Andrés Guillén | Completado ([docs/E2.md](docs/E2.md)) |
 | E3 | Vectorial: escalar vs. SVE, VL 128–1024 | _(nombre)_ | Pendiente |
-| E4 | Multiprocesador: 1, 2, 4, 8 núcleos | _(nombre)_ | Pendiente |
+| E4 | Multiprocesador: 1, 2, 4, 8 núcleos | Juan Pablo Solano | Completado ([docs/E4.md](docs/E4.md)) |
 | E5 | Coherencia: MESI_Two_Level vs. MOESI_CMP_directory | _(nombre)_ | Pendiente |
 | E6 | Exploración bajo presupuesto (≥ 6 configuraciones) | Todos | Pendiente |
 
@@ -42,7 +42,9 @@ proyecto-gem5/
    ├─ run_e1.md      # Guía de scripts/run_e1.sh
    ├─ E1.md          # Experimento E1: configuración, resultados y análisis
    ├─ run_e2.md      # Guía de scripts/run_e2.sh
-   └─ E2.md          # Experimento E2: ancho, ROB, resultados y análisis
+   ├─ E2.md          # Experimento E2: ancho, ROB, resultados y análisis
+   ├─ run_e4.md      # Guía de scripts/run_e4.sh
+   └─ E4.md          # Experimento E4: escalabilidad, eficiencia y análisis
 ```
 
 ## Entorno
@@ -112,6 +114,24 @@ python3 scripts/plot_e2.py                                          # → result
 ```
 
 Ver [docs/run_e2.md](docs/run_e2.md) y **[docs/E2.md](docs/E2.md)**.
+
+
+### E4
+
+```bash
+JOBS=2 ./scripts/run_e4.sh ~/arqui/gem5/build/ARM_MESI/gem5.opt   # 8 corridas + 2 controles
+python3 scripts/parse_e4.py                                    # → results/e4/summary.csv
+python3 scripts/plot_e4.py                                     # → results/e4/e4_speedup.png
+
+```
+
+El experimento utiliza GEMM OpenMP en ARMv8, con 1, 2, 4 y 8 núcleos,
+N = 64 y N = 128, ancho superescalar 2 y ROB de 192 entradas.
+
+Las métricas se toman exclusivamente de la ROI. Los dos controles
+escalares coinciden exactamente con los resultados de E2.
+
+Ver [docs/run_e4.md](docs/run_e4.md) y **[docs/E4.md](docs/E4.md)**.
 
 ## Convenciones de trabajo
 
